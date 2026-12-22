@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/nishant.png';
+import Base from '../layouts/Base.astro';
+import PostList from '../layouts/PostList.astro';
+import { getPosts } from '../data/site';
+const posts = (await getPosts()).slice(0, 5);
+---
+<Base>
+  <section class="hero">
+    <div>
+      <h1>Hi, I'm Nishant.</h1>
+      <p class="lead">I'm a Senior Machine Learning Engineer at Coinbase, building AI agents for compliance and customer experience.</p>
+      <p><a href="/about/">More about me →</a></p>
+    </div>
+    <Image src={photo} alt="Nishant Thakur" width={400} height={400} loading="eager" />
+  </section>
+  <h2>Writing</h2>
+  <PostList posts={posts} />
+</Base>

@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/nishant.png';
+import Base from '../layouts/Base.astro';
+
+const jobs = [
+  { company: 'Coinbase', place: 'San Francisco · Bengaluru', period: 'Nov 2021 – Present',
+    roles: ['Senior Machine Learning Engineer, Aug 2025 – Present', 'Machine Learning Engineer II, Aug 2023 – Jul 2025', 'Machine Learning Engineer, Nov 2021 – Aug 2023'],
+    points: ['Building AI agents for compliance investigations: long-running tasks and reliable agents.', 'Built agentic AI solutions to improve customer experience.', 'Developed a copilot that helps customer support agents respond faster and more efficiently.', 'Developed an LLM-based chat interface that lets different teams use AI.', "Built reliable, scalable bots for people's crypto problems, saving millions in cost."] },
+  { company: 'Agara', place: 'Bengaluru', period: 'May 2021 – Nov 2021', roles: ['Machine Learning Scientist'],
+    points: ['Worked on the codeless conversation design platform.'] },
+  { company: 'Accenture', place: 'Bengaluru', period: 'Apr 2020 – Jun 2020', roles: ['Data Science Analyst'],
+    points: ['Built an analytics solution that mines app reviews for adoption trends, key topics and customer sentiment.', 'Received a pre-placement offer.'] },
+  { company: 'Agara', place: 'Bengaluru', period: 'May 2019 – Jun 2019', roles: ['Data Science Intern'],
+    points: ['Built a BERT-based entity classification model using multi-task learning, and an annotation tool on top of it.', 'Worked on spoken language understanding pipelines, speech recognition, and text and voice analytics.'] },
+  { company: 'DataToBiz', place: 'Chandigarh', period: 'Dec 2018 – Jan 2019', roles: ['Machine Learning Intern'],
+    points: ['Predictive modeling for a fintech application and computer vision for customer analytics.'] },
+  { company: 'Contractflo', place: 'Kharagpur', period: 'Jan 2018 – May 2018', roles: ['Web Developer'],
+    points: ['Built the website and dashboard frontend in React.'] },
+];
+---
+<Base title="About" description="About Nishant Thakur: Senior Machine Learning Engineer at Coinbase, IIT Kharagpur alumnus.">
+  <Image class="portrait" src={photo} alt="Nishant Thakur" width={480} height={480} loading="eager" />
+  <h1>About me</h1>
+  <p class="lead">I'm building the future of customer experience and compliance with AI at Coinbase, from San Francisco.</p>
+  <p>I believe that problems are inevitable but soluble, and can be solved with the right knowledge and an optimistic approach. I have previously worked in NLP and deep learning.</p>
+
+  <h2>Experience</h2>
+  {jobs.map((j) => (
+    <article class="job">
+      <h3>{j.company}</h3>
+      <p class="meta">{j.period} · {j.place}</p>
+      <p class="roles">{j.roles.map((r) => <span>{r}</span>)}</p>
+      <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+    </article>
+  ))}
+
+  <h2>Education</h2>
+  <h3>Indian Institute of Technology, Kharagpur</h3>
+  <p class="meta">July 2016 – May 2021</p>
+  <p>B.Tech (Hons.) + M.Tech in Biotechnology, with Mathematics and Computing and Optimisation Theory.</p>
+
+  <h2>Skills</h2>
+  <p>AI agents, Model Context Protocol (MCP), LangGraph, Google ADK, Langfuse, PyTorch, scikit-learn, Airflow, Python, Go, C/C++, JavaScript.</p>
+
+  <h2>Certifications</h2>
+  <ul>
+    <li>Reinforcement Learning Specialization</li>
+    <li>code.fun.do Hackathon</li>
+    <li>NCC 'B' Certificate</li>
+  </ul>
+</Base>

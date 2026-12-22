@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+const projects = [
+  ['Agentic AI for customer experience', 'Coinbase', 'AI agents that combine LLMs, customer data and business logic to automate support workflows, built with LangGraph and ADK.'],
+  ['Agent Assist', 'Coinbase', 'A proactive LLM-powered assistant inside the support agent interface that helps resolve queries in real time.'],
+  ['Knowledge service for RAG', 'Coinbase', 'A retrieval service that consolidates diverse data sources into unified knowledge bases.'],
+  ['Crypto Stories', 'Coinbase hackathon', 'Real-time trending crypto news inside the Coinbase app.'],
+  ['Spring Fest platform', 'IIT Kharagpur, 2019', 'Led development of the main API and website, serving 50,000+ users.'],
+  ['ClickArt', 'Microsoft code.fun.do, 2018', 'A React Native app: photograph an object and search for it on Amazon using image detection.'],
+];
+---
+<Base title="Projects">
+  <h1>Projects</h1>
+  {projects.map(([name, where, what]) => (
+    <article class="job">
+      <h3>{name}</h3>
+      <p class="meta">{where}</p>
+      <p>{what}</p>
+    </article>
+  ))}
+</Base>

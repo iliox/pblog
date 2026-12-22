@@ -1,0 +1,19 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate } from '../../data/site';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={post.data.title} description={post.data.description}>
+  <article>
+    <h1>{post.data.title}</h1>
+    <p class="meta">{formatDate(post.data.date)} · {post.data.tags.join(', ')}</p>
+    <Content />
+  </article>
+  <p><a href="/blog/">← All posts</a></p>
+</Base>

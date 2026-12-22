@@ -1,0 +1,30 @@
+:root { color-scheme: light dark; --bg: #fbfaf8; --fg: #1d1d1f; --muted: #66666e; --line: #e4e1db; --accent: #1f4e79; }
+@media (prefers-color-scheme: dark) { :root { --bg: #121316; --fg: #e8e8ea; --muted: #9a9aa3; --line: #2b2d33; --accent: #8cc0ee; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 44rem; padding: 0 1.25rem; background: var(--bg); color: var(--fg); font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); text-underline-offset: 3px; }
+header, footer { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; justify-content: space-between; align-items: center; padding: 1.5rem 0; }
+header { border-bottom: 1px solid var(--line); }
+footer { border-top: 1px solid var(--line); margin-top: 4rem; color: var(--muted); font-size: .9rem; }
+.brand { font-weight: 700; color: var(--fg); text-decoration: none; }
+nav, .links { display: flex; gap: 1.25rem; }
+nav a { text-decoration: none; color: var(--muted); }
+nav a[aria-current] { color: var(--fg); font-weight: 600; }
+main { padding-top: 2rem; }
+h1 { font-size: 2.1rem; line-height: 1.2; }
+h2 { margin-top: 2.75rem; }
+h3 { margin-bottom: 0; }
+img { max-width: 100%; height: auto; }
+.lead { font-size: 1.2rem; }
+.hero { display: flex; gap: 2rem; align-items: center; }
+.hero img { width: 200px; border-radius: 50%; }
+.portrait { width: 240px; border-radius: 16px; }
+.meta, time { color: var(--muted); font-size: .9rem; }
+.meta { margin-top: .2rem; }
+.roles span { display: block; font-weight: 600; font-size: .95rem; }
+.posts { list-style: none; padding: 0; }
+.posts li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.posts a { display: block; font-weight: 600; font-size: 1.15rem; }
+.posts p { margin: .4rem 0 0; }
+pre { overflow-x: auto; padding: 1rem; border-radius: 8px; }
+@media (max-width: 34rem) { .hero { flex-direction: column-reverse; align-items: flex-start; } h1 { font-size: 1.75rem; } }

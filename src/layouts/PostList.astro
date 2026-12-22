@@ -1,0 +1,13 @@
+---
+import { formatDate } from '../data/site';
+const { posts } = Astro.props;
+---
+<ul class="posts">
+  {posts.map((p) => (
+    <li>
+      <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+      <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+      <p>{p.data.description}</p>
+    </li>
+  ))}
+</ul>
