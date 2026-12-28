@@ -35,3 +35,7 @@ header { border-bottom-color: var(--accent); }
 footer { border-top-color: var(--accent); }
 .hero img, .portrait { border: 2px solid var(--accent); }
 ::selection { background: var(--accent); color: var(--bg); }
+
+/* pixel-art portrait: a small copy of the photo, scaled up in crisp blocks */
+.hero img, .portrait { image-rendering: pixelated; }
+.hero img { flex-shrink: 0; }
