@@ -29,11 +29,9 @@ const head =
 const body =
   box(30, 14, 30, 0, 135, 0, '#b97c52') +
   box(104, 82, 54, 0, 180, 0, tee) +
-  box(22, 50, 34, -62, 166, 0, tee) + box(22, 50, 34, 62, 166, 0, tee) +
-  box(92, 18, 20, -10, 192, 36, skin, '', 'rotateZ(-7deg)') +
-  box(92, 18, 20, 10, 200, 46, skin, '', 'rotateZ(7deg)') +
-  box(20, 24, 26, -58, 196, 24, skin) + box(20, 24, 26, 58, 196, 24, skin) +
-  box(14, 22, 24, 34, 204, 46, '#101116', bit(3, 6, 8, 10, '#cfe8ff'), 'rotateZ(7deg)') +
+  // straight arms: sleeve, forearm and hand on each side, with a watch on one wrist
+  [-65, 65].map((x) => box(24, 40, 32, x, 161, 0, tee) + box(20, 40, 24, x, 201, 0, skin) + box(22, 18, 28, x, 230, 0, skin)).join('') +
+  box(24, 10, 28, 65, 214, 0, '#101116', bit(7, 1, 10, 8, '#cfe8ff')) +
   box(44, 46, 44, -26, 244, 0, pants) + box(44, 46, 44, 26, 244, 0, pants) +
   box(46, 14, 54, -26, 273, 5, shoe) + box(46, 14, 54, 26, 273, 5, shoe);
 ---
