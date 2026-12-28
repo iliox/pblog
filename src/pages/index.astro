@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Avatar3D from '../components/Avatar3D.astro';
 import PostList from '../layouts/PostList.astro';
 import { getPosts } from '../data/site';
 const posts = (await getPosts()).slice(0, 5);
@@ -11,7 +12,7 @@ const posts = (await getPosts()).slice(0, 5);
       <p class="lead">I'm a Senior Machine Learning Engineer at Coinbase, building AI agents for compliance and customer experience.</p>
       <p><a href="/about/">More about me →</a></p>
     </div>
-    <img src="/avatar.svg" alt="Pixel character of Nishant Thakur" width="320" height="320" />
+    <Avatar3D />
   </section>
   <h2>Writing</h2>
   <PostList posts={posts} />

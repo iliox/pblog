@@ -1,0 +1,80 @@
+---
+// An original blocky character, built from CSS 3D boxes. Its head and eyes follow the pointer.
+const skin = '#d99a6c', hair = '#2b1c15', beard = '#38241a', tee = '#2c3d69', pants = '#3a3f4d', shoe = '#14161c';
+
+// A cuboid centred at (x, y, z) inside its parent; `face` is extra markup on the front.
+const box = (w: number, h: number, d: number, x: number, y: number, z: number, color: string, face = '', turn = '') =>
+  `<div class="bx" style="width:${w}px;height:${h}px;left:${x - w / 2}px;top:${y - h / 2}px;transform:translateZ(${z}px) ${turn};--c:${color}">` +
+  `<i style="width:${w}px;height:${h}px;transform:translateZ(${d / 2}px)">${face}</i>` +
+  `<i class="back" style="width:${w}px;height:${h}px;transform:rotateY(180deg) translateZ(${d / 2}px)"></i>` +
+  `<i class="side" style="width:${d}px;height:${h}px;left:${(w - d) / 2}px;transform:rotateY(90deg) translateZ(${w / 2}px)"></i>` +
+  `<i class="side" style="width:${d}px;height:${h}px;left:${(w - d) / 2}px;transform:rotateY(-90deg) translateZ(${w / 2}px)"></i>` +
+  `<i class="top" style="width:${w}px;height:${d}px;top:${(h - d) / 2}px;transform:rotateX(90deg) translateZ(${h / 2}px)"></i>` +
+  `<i class="bottom" style="width:${w}px;height:${d}px;top:${(h - d) / 2}px;transform:rotateX(-90deg) translateZ(${h / 2}px)"></i></div>`;
+
+const bit = (l: number, t: number, w: number, h: number, c: string, inner = '', cls = '') =>
+  `<b class="${cls}" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px;background:${c}">${inner}</b>`;
+
+const eye = (l: number) => bit(l, 27, 18, 13, '#fff', bit(5, 2, 8, 9, '#1b1210', '', 'pupil'));
+const face =
+  bit(13, 20, 22, 5, hair) + bit(53, 20, 22, 5, hair) + eye(15) + eye(55) +
+  bit(39, 38, 10, 14, '#b97c52') + bit(0, 52, 88, 30, beard) + bit(0, 40, 8, 14, beard) + bit(80, 40, 8, 14, beard) +
+  bit(28, 60, 32, 8, '#fff');
+
+const head =
+  box(88, 82, 70, 0, -41, 0, skin, face) +
+  box(96, 20, 80, 0, -86, -2, hair) + box(70, 12, 62, 6, -101, 2, hair) + box(30, 10, 30, -18, -103, 10, hair) +
+  box(96, 46, 14, 0, -56, -37, hair) + box(8, 34, 56, -46, -62, -8, hair) + box(8, 34, 56, 46, -62, -8, hair);
+
+const body =
+  box(30, 14, 30, 0, 135, 0, '#b97c52') +
+  box(104, 82, 54, 0, 180, 0, tee) +
+  box(22, 50, 34, -62, 166, 0, tee) + box(22, 50, 34, 62, 166, 0, tee) +
+  box(92, 18, 20, -10, 192, 36, skin, '', 'rotateZ(-7deg)') +
+  box(92, 18, 20, 10, 200, 46, skin, '', 'rotateZ(7deg)') +
+  box(20, 24, 26, -58, 196, 24, skin) + box(20, 24, 26, 58, 196, 24, skin) +
+  box(14, 22, 24, 34, 204, 46, '#101116', bit(3, 6, 8, 10, '#cfe8ff'), 'rotateZ(7deg)') +
+  box(44, 46, 44, -26, 244, 0, pants) + box(44, 46, 44, 26, 244, 0, pants) +
+  box(46, 14, 54, -26, 273, 5, shoe) + box(46, 14, 54, 26, 273, 5, shoe);
+---
+<div class="avatar3d" role="img" aria-label="3D blocky character of Nishant Thakur that looks toward the pointer">
+  <div class="rig" aria-hidden="true">
+    <Fragment set:html={body} />
+    <div class="neck"><Fragment set:html={head} /></div>
+  </div>
+</div>
+
+<style is:global>
+  .avatar3d { width: 220px; height: 300px; flex-shrink: 0; position: relative; perspective: 800px; }
+  .avatar3d .rig, .avatar3d .neck { position: absolute; width: 0; height: 0; transform-style: preserve-3d; transition: transform .12s ease-out; }
+  .avatar3d .rig { left: 110px; top: 16px; transform: rotateY(-12deg); }
+  .avatar3d .neck { left: 0; top: 130px; }
+  .avatar3d .bx { position: absolute; transform-style: preserve-3d; }
+  .avatar3d i { position: absolute; left: 0; top: 0; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+  .avatar3d i.side { filter: brightness(.74); }
+  .avatar3d i.back { filter: brightness(.6); }
+  .avatar3d i.top { filter: brightness(1.18); }
+  .avatar3d i.bottom { filter: brightness(.5); }
+  .avatar3d b { position: absolute; display: block; }
+  .avatar3d .pupil { transform: translate(var(--px, 0px), var(--py, 0px)); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.avatar3d').forEach((el) => {
+    const rig = el.querySelector<HTMLElement>('.rig')!;
+    const neck = el.querySelector<HTMLElement>('.neck')!;
+    const look = (e: PointerEvent) => {
+      const box = el.getBoundingClientRect();
+      const dx = e.clientX - (box.left + box.width / 2);
+      const dy = e.clientY - (box.top + 105); // eye level
+      const yaw = (Math.atan(dx / 320) * 180) / Math.PI;
+      const pitch = (-Math.atan(dy / 420) * 180) / Math.PI;
+      rig.style.transform = `rotateY(${yaw * 0.25}deg)`;
+      neck.style.transform = `rotateY(${yaw * 0.55}deg) rotateX(${pitch * 0.55}deg)`;
+      el.style.setProperty('--px', `${Math.max(-4, Math.min(4, dx / 60))}px`);
+      el.style.setProperty('--py', `${Math.max(-2, Math.min(2, dy / 90))}px`);
+    };
+    window.addEventListener('pointermove', look);
+    window.addEventListener('pointerdown', look);
+  });
+</script>
