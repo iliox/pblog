@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import photo from '../assets/nishant.png';
 import Base from '../layouts/Base.astro';
 
 const jobs = [
@@ -20,7 +18,7 @@ const jobs = [
 ];
 ---
 <Base title="About" description="About Nishant Thakur: Senior Machine Learning Engineer at Coinbase, IIT Kharagpur alumnus.">
-  <Image class="portrait" src={photo} alt="Nishant Thakur" width={80} height={80} format="png" loading="eager" />
+  <img class="portrait" src="/avatar.svg" alt="Pixel character of Nishant Thakur" width="320" height="320" />
   <h1>About me</h1>
   <p class="lead">I'm building the future of customer experience and compliance with AI at Coinbase, from San Francisco.</p>
   <p>I believe that problems are inevitable but soluble, and can be solved with the right knowledge and an optimistic approach. I have previously worked in NLP and deep learning.</p>
