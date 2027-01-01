@@ -16,7 +16,6 @@ const nav = [['/about/', 'About'], ['/blog/', 'Blog'], ['/projects/', 'Projects'
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(path, Astro.site)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
   </head>
@@ -34,7 +33,6 @@ const nav = [['/about/', 'About'], ['/blog/', 'Blog'], ['/projects/', 'Projects'
       <span>© {new Date().getFullYear()} {site.name}</span>
       <span class="links">
         {site.links.map((l) => <a href={l.href} rel="me">{l.label}</a>)}
-        <a href="/rss.xml">RSS</a>
       </span>
     </footer>
   </body>

@@ -1,0 +1,31 @@
+---
+// Comments are stored in the repo's GitHub Discussions and shown by giscus (https://giscus.app).
+// The block stays hidden until categoryId is filled in.
+const giscus = {
+  repo: 'iliox/pblog',
+  repoId: 'R_kgDOWd4E1g',
+  category: 'Announcements',
+  categoryId: '',
+};
+---
+{giscus.categoryId && (
+  <section class="comments">
+    <h2>Comments</h2>
+    <script
+      is:inline
+      src="https://giscus.app/client.js"
+      data-repo={giscus.repo}
+      data-repo-id={giscus.repoId}
+      data-category={giscus.category}
+      data-category-id={giscus.categoryId}
+      data-mapping="pathname"
+      data-strict="1"
+      data-reactions-enabled="1"
+      data-input-position="top"
+      data-theme="transparent_dark"
+      data-lang="en"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async></script>
+  </section>
+)}
