@@ -1,0 +1,11 @@
+name = "blog-comments"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://nishantthakur.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "blog-comments"
+database_id = "f72b038b-0ea4-4b56-93dd-8b28246d56e0"

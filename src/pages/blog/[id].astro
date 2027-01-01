@@ -16,6 +16,6 @@ const { Content } = await render(post);
     <p class="meta">{formatDate(post.data.date)} · {post.data.tags.join(', ')}</p>
     <Content />
   </article>
-  <Comments />
+  <Comments post={post.id} />
   <p><a href="/blog/">← All posts</a></p>
 </Base>
