@@ -1,79 +1,22 @@
 ---
-// Guest comments, served by the Cloudflare Worker in comments-worker/.
-// Both values below are public. Secrets are stored in Cloudflare, not here.
-interface Props { post: string }
-const { post } = Astro.props;
-const apiUrl = import.meta.env.PUBLIC_COMMENTS_API ?? 'https://blog-comments.nishantthakur-iit.workers.dev';
-const siteKey = import.meta.env.PUBLIC_TURNSTILE_KEY ?? '0x4AAAAAAHNGUd0wps55OSOR';
+// Comments are stored in the repo's GitHub Discussions and shown by giscus (https://giscus.app).
 ---
 <section class="comments">
   <h2>Comments</h2>
-  <div id="guest-comments" data-api={apiUrl} data-post={post}>
-    <ul aria-live="polite"></ul>
-    <form>
-      <label>Name <input name="name" maxlength="60" required autocomplete="nickname" /></label>
-      <label>Comment <textarea name="message" maxlength="2000" rows="5" required></textarea></label>
-      <div class="cf-turnstile" data-sitekey={siteKey} data-theme="dark"></div>
-      <button>Post comment</button>
-      <p role="status"></p>
-    </form>
-  </div>
+  <script
+    is:inline
+    src="https://giscus.app/client.js"
+    data-repo="iliox/pblog"
+    data-repo-id="R_kgDOWd4E1g"
+    data-category="Announcements"
+    data-category-id="DIC_kwDOWd4E1s4DO9R0"
+    data-mapping="pathname"
+    data-strict="1"
+    data-reactions-enabled="1"
+    data-input-position="top"
+    data-theme="transparent_dark"
+    data-lang="en"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async></script>
 </section>
-<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-
-<script>
-  const root = document.querySelector<HTMLElement>('#guest-comments');
-  if (root) {
-    const { api, post } = root.dataset;
-    const list = root.querySelector('ul')!;
-    const form = root.querySelector('form')!;
-    const status = form.querySelector('[role=status]')!;
-    const button = form.querySelector('button')!;
-    const el = (tag: string, text: string) => Object.assign(document.createElement(tag), { textContent: text });
-
-    fetch(`${api}/comments?post=${encodeURIComponent(post!)}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((comments: { name: string; message: string; created_at: string }[]) => {
-        for (const c of comments) {
-          const li = el('li', '');
-          li.append(el('strong', c.name), ` · ${new Date(c.created_at).toLocaleDateString()}`, el('p', c.message));
-          list.append(li);
-        }
-        if (!comments.length) list.append(el('li', 'No comments yet.'));
-      })
-      .catch(() => list.append(el('li', 'Comments could not be loaded.')));
-
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const data = new FormData(form);
-      button.disabled = true;
-      status.textContent = 'Sending…';
-      try {
-        const res = await fetch(`${api}/comments`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ post, name: data.get('name'), message: data.get('message'), token: data.get('cf-turnstile-response') }),
-        });
-        if (!res.ok) throw new Error((await res.json()).error);
-        form.reset();
-        status.textContent = 'Thanks. Your comment will appear once it is approved.';
-      } catch (error) {
-        status.textContent = (error as Error).message || 'Could not send your comment.';
-      }
-      button.disabled = false;
-      (window as any).turnstile?.reset();
-    });
-  }
-</script>
-
-<style is:global>
-  .comments ul { list-style: none; padding: 0; }
-  .comments li { border-top: 1px solid var(--line); padding: .75rem 0; }
-  .comments li p { white-space: pre-wrap; overflow-wrap: anywhere; margin: .25rem 0 0; }
-  .comments form { display: grid; gap: .75rem; }
-  .comments label { display: grid; gap: .25rem; }
-  .comments input, .comments textarea, .comments button {
-    font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: .5rem .75rem;
-  }
-  .comments button { justify-self: start; border-color: var(--accent); color: var(--accent); cursor: pointer; }
-</style>
